@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Keyboard, A11y } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -28,6 +28,7 @@ const breakpoints = {
 
 export function ProductCarousel({ products, id, autoplay = true }: Props) {
   const swiperRef = useRef<SwiperType | null>(null);
+  const [nav, setNav] = useState({ ready: false, start: true, end: false });
 
   if (products.length === 0) return null;
 
@@ -58,7 +59,11 @@ export function ProductCarousel({ products, id, autoplay = true }: Props) {
         }}
         onSwiper={(s: SwiperType) => {
           swiperRef.current = s;
+          setNav({ ready: true, start: s.isBeginning, end: s.isEnd });
         }}
+        onSlideChange={(s: SwiperType) =>
+          setNav({ ready: true, start: s.isBeginning, end: s.isEnd })
+        }
         className="!overflow-visible pb-8"
         id={id}
       >
@@ -71,14 +76,16 @@ export function ProductCarousel({ products, id, autoplay = true }: Props) {
 
       <button
         onClick={() => swiperRef.current?.slidePrev()}
-        className="carousel-nav-btn absolute -top-12 start-0 z-20 hidden size-9 place-items-center rounded-full border border-line bg-white text-ink-soft shadow-sm md:grid"
+        disabled={!nav.ready || nav.start}
+        className="carousel-nav-btn absolute -top-12 start-0 z-20 hidden size-9 place-items-center rounded-full border border-line bg-white text-ink-soft shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40 md:grid"
         aria-label="اسلاید قبلی"
       >
         <ChevronRight size={17} />
       </button>
       <button
         onClick={() => swiperRef.current?.slideNext()}
-        className="carousel-nav-btn absolute -top-12 end-0 z-20 hidden size-9 place-items-center rounded-full border border-line bg-white text-ink-soft shadow-sm md:grid"
+        disabled={!nav.ready || nav.end}
+        className="carousel-nav-btn absolute -top-12 end-0 z-20 hidden size-9 place-items-center rounded-full border border-line bg-white text-ink-soft shadow-sm transition disabled:cursor-not-allowed disabled:opacity-40 md:grid"
         aria-label="اسلاید بعدی"
       >
         <ChevronLeft size={17} />

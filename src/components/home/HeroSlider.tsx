@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, EffectFade, Keyboard } from "swiper/modules";
@@ -13,6 +13,7 @@ import { heroSlides } from "@/data/site";
 
 export function HeroSlider() {
   const swiperRef = useRef<SwiperType | null>(null);
+  const [nav, setNav] = useState({ ready: false, start: true, end: false });
 
   return (
     <section aria-label="بنرهای اصلی" className="relative">
@@ -32,7 +33,11 @@ export function HeroSlider() {
         pagination={{ clickable: true }}
         onSwiper={(s: SwiperType) => {
           swiperRef.current = s;
+          setNav({ ready: true, start: s.isBeginning, end: s.isEnd });
         }}
+        onSlideChange={(s: SwiperType) =>
+          setNav({ ready: true, start: s.isBeginning, end: s.isEnd })
+        }
         className="hero-swiper h-[230px] overflow-hidden rounded-2xl sm:h-[300px] md:h-[380px] lg:h-[440px]"
       >
         {heroSlides.map((slide) => (
@@ -81,14 +86,16 @@ export function HeroSlider() {
       {/* custom arrows */}
       <button
         onClick={() => swiperRef.current?.slidePrev()}
-        className="absolute start-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 md:grid"
+        disabled={!nav.ready || nav.start}
+        className="absolute start-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-30 md:grid"
         aria-label="اسلاید قبلی"
       >
         <ChevronRight size={20} />
       </button>
       <button
         onClick={() => swiperRef.current?.slideNext()}
-        className="absolute end-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 md:grid"
+        disabled={!nav.ready || nav.end}
+        className="absolute end-3 top-1/2 z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-30 md:grid"
         aria-label="اسلاید بعدی"
       >
         <ChevronLeft size={20} />
