@@ -5,6 +5,7 @@ import { ProductListing } from "@/components/products/ProductListing";
 import { byCategory, products } from "@/data/products";
 import { categories } from "@/data/taxonomy";
 import { toFa } from "@/lib/format";
+import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,8 +35,27 @@ export default async function CategoryPage({ params }: Props) {
   const items = byCategory(slug);
   const relatedCats = categories.filter((c) => c.slug !== slug).slice(0, 5);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: site.url },
+      { "@type": "ListItem", position: 2, name: "محصولات", item: `${site.url}/products` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: cat.title,
+        item: `${site.url}/category/${cat.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="pb-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* category hero */}
       <div className="mt-4 flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-gradient-to-l from-primary-50 to-white p-4 md:p-5">
         <span className="hidden size-24 shrink-0 overflow-hidden rounded-2xl border border-line bg-white sm:block md:size-28">

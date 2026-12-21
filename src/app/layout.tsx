@@ -76,11 +76,34 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" className={vazir.variable}>
       <body className="min-h-screen antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "تک‌نُوا",
+              legalName: "تک‌نوا",
+              url: site.url,
+              logo: `${site.url}/icon.svg`,
+              description: site.description,
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+982191001234",
+                contactType: "customer service",
+                availableLanguage: ["fa"],
+              },
+              sameAs: [site.url],
+            }),
+          }}
+        />
         <StoreProvider>
           <Header />
           <MobileMenu />
           <CartDrawer />
-          <main className="min-h-[60vh] pb-16 md:pb-0">{children}</main>
+          <main className="min-h-[60vh] pb-16 md:pb-0">
+            <div className="container-shop">{children}</div>
+          </main>
           <Footer />
           <CompareBar />
           <CookieBanner />

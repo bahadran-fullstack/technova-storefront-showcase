@@ -10,13 +10,17 @@ import { toFa } from "@/lib/format";
 import { useStore } from "@/lib/store";
 
 const serviceLinks = [
-  { label: "راهنمای خرید", href: "/products" },
-  { label: "شرایط خرید اقساطی", href: "/offers" },
-  { label: "حریم خصوصی و کوکی‌ها", href: "/offers" },
-  { label: "جست‌وجوی پیشرفته", href: "/search" },
+  { label: "راهنمای خرید", href: "/guide" },
+  { label: "شرایط خرید اقساطی", href: "/installments" },
+  { label: "شرایط و قوانین خرید", href: "/terms" },
+  { label: "حریم خصوصی", href: "/privacy" },
+  { label: "سیاست کوکی‌ها", href: "/cookies" },
 ];
 
 const contactLinks = [
+  { label: "درباره ما", href: "/about" },
+  { label: "تماس با ما", href: "/contact" },
+  { label: "مجله تک‌نوا", href: "/blog" },
   { label: "پیگیری سفارش (نمایشی)", href: "/cart" },
   { label: "برندها", href: "/brands" },
   { label: "مقایسه محصولات", href: "/compare" },

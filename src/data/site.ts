@@ -8,6 +8,7 @@ export const site = {
   phone: "۰۲۱-۹۱۰۰۱۲۳۴",
   address: "تهران، خیابان ولیعصر، پلاک ۱۲۰",
   email: "support@technova.example",
+  hours: "شنبه تا پنجشنبه، ۹ صبح تا ۹ شب",
   established: "۱۴۰۰",
 };
 
@@ -19,7 +20,10 @@ export const mainMenu = [
   { label: "کنسول بازی", href: "/category/consoles" },
   { label: "ساعت هوشمند", href: "/category/watches" },
   { label: "لوازم جانبی", href: "/category/accessories" },
+  { label: "مجله", href: "/blog" },
   { label: "پیشنهادهای ویژه", href: "/offers", highlight: true },
+  { label: "درباره ما", href: "/about" },
+  { label: "تماس با ما", href: "/contact" },
 ];
 
 /** نکات مهم بالای سایت */

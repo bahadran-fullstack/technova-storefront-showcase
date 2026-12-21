@@ -128,7 +128,7 @@ export function ProductDetailView({ product, related }: Props) {
               aria-label={`تصویر ${toFa(i + 1)}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="h-full w-full object-contain" />
+              <img src={src} alt={product.name} className="h-full w-full object-contain" />
             </button>
           ))}
         </div>
