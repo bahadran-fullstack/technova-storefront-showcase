@@ -13,7 +13,7 @@ const serviceLinks = [
   { label: "راهنمای خرید", href: "/products" },
   { label: "شرایط خرید اقساطی", href: "/offers" },
   { label: "حریم خصوصی و کوکی‌ها", href: "/offers" },
-  { label: "صفحه ۴۰۴ نمونه", href: "/this-page-does-not-exist" },
+  { label: "جست‌وجوی پیشرفته", href: "/search" },
 ];
 
 const contactLinks = [
