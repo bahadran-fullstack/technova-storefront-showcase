@@ -4,7 +4,7 @@ import { Flame, Gift, Timer } from "lucide-react";
 /** کارت عمودی کناری (side-ads) برای کنار کاروسل پیشنهادها */
 export function SidePromo() {
   return (
-    <aside className="sticky top-36 hidden h-full w-56 shrink-0 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#111c3f] to-[#1d4ed8] p-5 text-white lg:flex">
+    <aside className="hidden flex-1 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-[#111c3f] to-[#1d4ed8] p-5 text-white lg:flex">
       <div>
         <span className="grid size-11 place-items-center rounded-xl bg-white/15">
           <Flame size={22} />

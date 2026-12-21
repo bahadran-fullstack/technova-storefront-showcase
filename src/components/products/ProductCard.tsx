@@ -17,6 +17,19 @@ export function ProductCard({ product, rank }: Props) {
   const pct = discountPercent(product.price, product.oldPrice);
   const liked = inWishlist(product.slug);
   const compared = inCompare(product.slug);
+  /* نمایش تصویر متناسب با ماهیت هر دسته (contain بدون کشیدگی) */
+  const imgPad: Record<string, string> = {
+    mobiles: "p-2",
+    laptops: "p-2",
+    tablets: "p-2",
+    watches: "p-2",
+    earbuds: "p-1.5",
+    speakers: "p-2",
+    consoles: "p-3",
+    gaming: "p-3",
+    cameras: "p-3",
+    accessories: "p-3",
+  };
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-card-hover">
@@ -78,7 +91,9 @@ export function ProductCard({ product, rank }: Props) {
       {/* image */}
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-square overflow-hidden bg-white p-3"
+        className={`relative block aspect-square overflow-hidden bg-white ${
+          imgPad[product.category] ?? "p-3"
+        }`}
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -106,18 +121,22 @@ export function ProductCard({ product, rank }: Props) {
         <span className="text-[11px] font-bold text-muted">
           {product.brand.toUpperCase()}
         </span>
-        <Link
-          href={`/product/${product.slug}`}
-          className="line-clamp-2-fix mt-1 min-h-[40px] text-[13px] font-bold leading-5 text-ink transition hover:text-primary-600"
-        >
-          {product.name}
-        </Link>
+        <h3 className="mt-1 min-h-[40px]">
+          <Link
+            href={`/product/${product.slug}`}
+            className="line-clamp-2-fix text-[13px] font-bold leading-5 text-ink transition hover:text-primary-600"
+          >
+            {product.name}
+          </Link>
+        </h3>
 
-        <div className="mt-2.5">
-          {product.oldPrice && (
+        <div className="mt-2.5 flex min-h-[46px] flex-col justify-end">
+          {product.oldPrice ? (
             <p className="text-[11px] text-muted line-through">
               {formatNumber(product.oldPrice)}
             </p>
+          ) : (
+            <span aria-hidden />
           )}
           <p className="mt-0.5 text-[15px] font-black text-primary-700">
             {formatNumber(product.price)}
@@ -131,29 +150,31 @@ export function ProductCard({ product, rank }: Props) {
           </p>
         )}
 
-        <button
-          onClick={() =>
-            product.stock &&
-            addToCart(
-              {
-                slug: product.slug,
-                name: product.name,
-                price: product.price,
-                image: product.images[0],
-              },
-              1,
-              {
-                color: product.colors?.[0]?.name,
-                capacity: product.capacities?.[0],
-              },
-            )
-          }
-          disabled={!product.stock}
-          className="mt-3 flex h-9 items-center justify-center gap-1.5 rounded-xl bg-primary-600 text-[12px] font-black text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-        >
-          <ShoppingCart size={14} />
-          {product.stock ? "افزودن به سبد خرید" : "ناموجود"}
-        </button>
+        <div className="mt-auto pt-3">
+          <button
+            onClick={() =>
+              product.stock &&
+              addToCart(
+                {
+                  slug: product.slug,
+                  name: product.name,
+                  price: product.price,
+                  image: product.images[0],
+                },
+                1,
+                {
+                  color: product.colors?.[0]?.name,
+                  capacity: product.capacities?.[0],
+                },
+              )
+            }
+            disabled={!product.stock}
+            className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-primary-600 text-[12px] font-black text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          >
+            <ShoppingCart size={14} />
+            {product.stock ? "افزودن به سبد خرید" : "ناموجود"}
+          </button>
+        </div>
       </div>
     </article>
   );

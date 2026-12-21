@@ -87,19 +87,20 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <OfferCountdown />
-            <Link
-              href="/offers"
-              className="hidden rounded-lg border border-line bg-white px-3 py-1.5 text-[12px] font-bold text-ink-soft transition hover:border-danger hover:text-danger sm:block"
-            >
-              مشاهده همه
-            </Link>
-          </div>
+          <Link
+            href="/offers"
+            className="hidden rounded-lg border border-line bg-white px-3 py-1.5 text-[12px] font-bold text-ink-soft transition hover:border-danger hover:text-danger sm:block"
+          >
+            مشاهده همه
+          </Link>
         </div>
 
-        <div className="flex gap-4">
-          <SidePromo />
+        {/* کاور حراج: کارت شمارنده دقیقاً زیر کارت «حراج شگفت‌انگیز» */}
+        <div className="flex flex-col gap-4 lg:flex-row">
+          <div className="flex shrink-0 flex-col gap-4 lg:w-56">
+            <SidePromo />
+            <OfferCountdown />
+          </div>
           <div className="min-w-0 flex-1">
             <ProductCarousel products={offers} id="carousel-offers" />
           </div>

@@ -82,7 +82,6 @@ export function MobileMenu() {
                         className="flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold text-ink-soft transition hover:bg-primary-50 hover:text-primary-600"
                       >
                         {c.title}
-                        <span className="text-xs text-muted">›</span>
                       </Link>
                     </li>
                   ))}

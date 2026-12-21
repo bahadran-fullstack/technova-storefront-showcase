@@ -18,7 +18,7 @@ import { products } from "@/data/products";
 import { mainMenu, site, topbarNotes } from "@/data/site";
 import { formatNumber, toFa } from "@/lib/format";
 
-type MenuChild = { label: string; href: string };
+type MenuChild = { label: string; href: string; children?: MenuChild[] };
 
 const dropdowns: Record<string, MenuChild[]> = {
   "گوشی موبایل": [
@@ -63,6 +63,7 @@ export function Header() {
 
   const [q, setQ] = useState("");
   const [focused, setFocused] = useState(false);
+  const [topHidden, setTopHidden] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -78,6 +79,25 @@ export function Header() {
       )
       .slice(0, 6);
   }, [q]);
+
+  useEffect(() => {
+    // فقط دسکتاپ (lg به بالا): نوار اطلاع‌رسانی هنگام اسکرول پایین جمع می‌شود
+    const onScroll = () => {
+      if (window.innerWidth < 1024) {
+        setTopHidden(false);
+        return;
+      }
+      const y = window.scrollY;
+      setTopHidden((prev) => (prev ? y > 60 : y > 140));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -99,8 +119,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(230,234,243,1)]">
-      {/* topbar — فقط از md به بالا */}
-      <div className="hidden bg-primary-800 text-white md:block">
+      {/* topbar — فقط از md به بالا؛ در اسکرول دسکتاپ جمع می‌شود */}
+      <div
+        className={`hidden overflow-hidden bg-primary-800 text-white transition-all duration-300 ease-out md:block ${
+          topHidden ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
+        }`}
+      >
         <div className="container-shop flex h-8 items-center justify-between overflow-x-auto text-[11px] font-medium md:text-xs">
           <ul className="flex items-center gap-5 whitespace-nowrap">
             {topbarNotes.map((n) => (
@@ -176,7 +200,7 @@ export function Header() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={p.images[0]}
-                          alt=""
+                          alt={p.name}
                           className="size-10 rounded-lg border border-line object-contain p-1"
                         />
                         <span className="min-w-0 flex-1">
@@ -327,7 +351,9 @@ export function Header() {
                             className="flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold text-ink-soft transition hover:bg-primary-50 hover:text-primary-600"
                           >
                             {c.label}
-                            <span className="text-muted">›</span>
+                            {c.children && c.children.length > 0 && (
+                              <span className="text-muted">›</span>
+                            )}
                           </Link>
                         ))}
                       </div>
