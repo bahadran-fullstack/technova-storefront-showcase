@@ -64,7 +64,7 @@ export function ProductCarousel({ products, id, autoplay = true }: Props) {
         onSlideChange={(s: SwiperType) =>
           setNav({ ready: true, start: s.isBeginning, end: s.isEnd })
         }
-        className="!overflow-visible pb-8"
+        className="pb-8"
         id={id}
       >
         {products.map((p) => (

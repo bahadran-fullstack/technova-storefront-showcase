@@ -99,8 +99,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(230,234,243,1)]">
-      {/* topbar */}
-      <div className="bg-primary-800 text-white">
+      {/* topbar — فقط از md به بالا */}
+      <div className="hidden bg-primary-800 text-white md:block">
         <div className="container-shop flex h-8 items-center justify-between overflow-x-auto text-[11px] font-medium md:text-xs">
           <ul className="flex items-center gap-5 whitespace-nowrap">
             {topbarNotes.map((n) => (
@@ -121,7 +121,7 @@ export function Header() {
       </div>
 
       {/* main row */}
-      <div className="container-shop flex h-[68px] items-center gap-3 md:h-[76px] md:gap-6">
+      <div className="container-shop flex h-14 items-center gap-2.5 md:h-[76px] md:gap-6">
         {/* mobile menu trigger */}
         <button
           onClick={() => setMenuOpen(true)}
@@ -263,7 +263,7 @@ export function Header() {
       </div>
 
       {/* mobile search row */}
-      <div className="container-shop pb-3 md:hidden">
+      <div className="container-shop pb-2.5 md:hidden">
         <form onSubmit={submit} className="relative">
           <input
             type="search"

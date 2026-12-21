@@ -47,7 +47,7 @@ export function Footer() {
     <footer className="mt-10 bg-[#0f1b3d] text-slate-300">
       {/* newsletter strip */}
       <div className="border-b border-white/10 bg-primary-900/60">
-        <div className="container-shop flex flex-col items-center gap-4 py-6 md:flex-row md:justify-between">
+        <div className="container-shop flex flex-col items-center gap-3.5 py-5 md:flex-row md:justify-between md:gap-4 md:py-6">
           <div className="text-center md:text-start">
             <p className="text-sm font-black text-white">خبرنامه تک‌نوا</p>
             <p className="mt-1 text-xs text-slate-400">
@@ -74,8 +74,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-shop grid grid-cols-2 gap-8 py-10 md:grid-cols-4 lg:grid-cols-5">
-        <div className="col-span-2 lg:col-span-2">
+      <div className="container-shop grid grid-cols-2 gap-x-6 gap-y-7 py-7 md:grid-cols-5 md:gap-8 md:py-10">
+        <div className="col-span-2">
           <div className="inline-flex rounded-lg bg-white/95 p-2">
             <Logo size="sm" />
           </div>
@@ -112,7 +112,7 @@ export function Footer() {
 
         <div>
           <p className="mb-4 text-sm font-black text-white">دسترسی سریع</p>
-          <ul className="space-y-2.5 text-xs">
+          <ul className="space-y-2 text-xs md:space-y-2.5">
             {mainMenu.map((m) => (
               <li key={m.label}>
                 <Link
@@ -128,7 +128,7 @@ export function Footer() {
 
         <div>
           <p className="mb-4 text-sm font-black text-white">دسته‌بندی‌ها</p>
-          <ul className="space-y-2.5 text-xs">
+          <ul className="space-y-2 text-xs md:space-y-2.5">
             {categories.slice(0, 6).map((c) => (
               <li key={c.slug}>
                 <Link
@@ -144,7 +144,7 @@ export function Footer() {
 
         <div>
           <p className="mb-4 text-sm font-black text-white">خدمات مشتری</p>
-          <ul className="space-y-2.5 text-xs">
+          <ul className="space-y-2 text-xs md:space-y-2.5">
             {serviceLinks.map((s) => (
               <li key={s.label}>
                 <Link href={s.href} className="transition hover:text-white">
@@ -165,7 +165,7 @@ export function Footer() {
 
       {/* contact bar */}
       <div className="border-t border-white/10">
-        <div className="container-shop flex flex-col gap-3 py-4 text-[11px] md:flex-row md:items-center md:justify-between">
+        <div className="container-shop flex flex-col gap-3 py-3.5 text-[11px] md:flex-row md:items-center md:justify-between md:py-4">
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-400">
             <li className="flex items-center gap-1.5">
               <Phone size={13} className="text-primary-400" />
@@ -203,7 +203,20 @@ export function Footer() {
             © {toFa(YEAR)} تک‌نُوا — نمونه‌کار نمایشی TechNova. تمامی حقوق محفوظ
             است.
           </p>
-          <p>قیمت‌ها و موجودی‌ها صرفاً جنبه نمایشی دارند.</p>
+          <p className="order-3 md:order-2">
+            طراحی و توسعه:{" "}
+            <a
+              href="https://cdanesh.ir"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-black text-primary-400 transition hover:text-white"
+            >
+              کافه دانش
+            </a>
+          </p>
+          <p className="order-2 md:order-3">
+            قیمت‌ها و موجودی‌ها صرفاً جنبه نمایشی دارند.
+          </p>
         </div>
       </div>
     </footer>

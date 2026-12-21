@@ -42,7 +42,7 @@ export function CookieBanner() {
             <Cookie size={22} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-black">ما از کوکی استفاده می‌کنیم</p>
+            <p className="text-sm font-black">ما از کوکی‌ها استفاده می‌کنیم</p>
             <p className="mt-1 text-xs leading-6 text-muted">
               این نمونه‌کار برای بهبود تجربه کاربری از ذخیره‌سازی محلی مرورگر
               (LocalStorage) استفاده می‌کند؛ مانند سبد خرید و علاقه‌مندی‌های

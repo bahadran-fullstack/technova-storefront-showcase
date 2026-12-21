@@ -33,7 +33,7 @@ export function MobileMenu() {
         className="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"
         onClick={() => setMenuOpen(false)}
       />
-      <div className="slide-in-right absolute inset-y-0 start-0 flex w-[86%] max-w-sm flex-col bg-white shadow-pop">
+      <div className="slide-in-right absolute top-0 bottom-auto start-0 flex max-h-full w-[86%] max-w-sm flex-col overflow-y-auto bg-white shadow-pop">
         <div className="flex h-14 items-center justify-between border-b border-line px-4">
           <span className="text-sm font-black">منوی تک‌نوا</span>
           <button
